@@ -1,6 +1,6 @@
 # Healthcare Data Analysis – Patient Admissions & Billing Insights
 
-## Project Overview
+## 1. Project Overview
 
 This project focuses on analyzing healthcare admission data to understand patient demographics, treatment patterns, length of stay behavior, and billing trends across hospitals.
 
@@ -8,7 +8,7 @@ The analysis transforms raw healthcare records into structured insights that sup
 
 ---
 
-## Business Objectives
+## 2. Business Objectives
 
 The key objectives of this healthcare data analysis are:
 
@@ -20,7 +20,7 @@ The key objectives of this healthcare data analysis are:
 
 ---
 
-## Problem Statement
+## 3. Problem Statement
 
 Healthcare institutions generate large volumes of patient data, but without structured analytics, they struggle to:
 
@@ -34,7 +34,7 @@ This project addresses these challenges through structured data analysis and KPI
 
 ---
 
-## Proposed Solution
+## 4. Proposed Solution
 
 This project implements a structured healthcare analytics workflow that:
 
@@ -46,7 +46,7 @@ This project implements a structured healthcare analytics workflow that:
 
 ---
 
-## Tools & Technologies
+## 5. Tools & Technologies
 
 - Excel – Data cleaning, transformation, and pivot analysis  
 - Power Query – Data preprocessing and standardization  
@@ -56,7 +56,7 @@ This project implements a structured healthcare analytics workflow that:
 
 ---
 
-## Dataset Overview
+## 6. Dataset Overview
 
 The dataset contains healthcare admission records including:
 
@@ -70,33 +70,97 @@ The dataset contains healthcare admission records including:
 
 ---
 
-## Data Model Structure
+## 7. Data Model Structure
 
-### Tables Used
+The project follows a star schema data model to ensure scalable KPI analysis, optimized performance, and clear separation between transactional data and descriptive attributes.
 
-- Fact_Healthcare – Admissions, billing, LOS, medical conditions  
-- Dim_Calendar – Date attributes for time-based analysis  
-- Dim_Doctor – Doctor-related information  
-- Dim_Patient – Patient demographic attributes  
+### Fact Table
 
-The model follows a star-schema structure to support scalable KPI analysis.
+Fact_Healthcare
+
+Contains measurable healthcare transaction data.
+
+Key Columns:
+- Patient ID  
+- Admission Date  
+- Discharge Date  
+- Length of Stay (LOS)  
+- Admission Type  
+- Medical Condition  
+- Billing Amount  
+- Insurance Type  
+- Doctor ID  
+
+This table stores all quantitative metrics used for KPI calculations and trend analysis.
 
 ---
 
-## Dashboard Overview
+### Dimension Tables
+
+Dim_Patient
+- Patient ID  
+- Age  
+- Gender  
+- Age Group  
+
+Dim_Calendar
+- Date  
+- Year  
+- Month  
+- Quarter  
+- Month Name  
+
+Used for time-based analysis such as monthly trends and year-over-year growth.
+
+Dim_Doctor
+- Doctor ID  
+- Doctor Name  
+- Specialization  
+
+Dim_Insurance
+- Insurance Type  
+- Insurance Category  
+
+---
+
+### Relationships
+
+- Fact_Healthcare → Dim_Patient (Patient ID)  
+- Fact_Healthcare → Dim_Calendar (Admission Date)  
+- Fact_Healthcare → Dim_Doctor (Doctor ID)  
+- Fact_Healthcare → Dim_Insurance (Insurance Type)  
+
+All relationships follow a one-to-many structure, where dimension tables filter the fact table.
+
+---
+
+### Modeling Approach
+
+- Star schema for simplified query performance  
+- Central fact table for measurable metrics  
+- Dimension tables for filtering and segmentation  
+- Optimized for DAX-based KPI calculations and time intelligence analysis  .
+
+---
+
+## 8. Dashboard Overview
 
 ### Page 1 – Patient Demographics
 Insights into patient distribution by age group, gender, medical condition, admission type, and growth trends.
+![image alt](https://github.com/TusharRajput018/-Healthcare-Data-Analysis-Patient-Admissions-Billing-Insights-project/blob/bac18da6f3c27be4703b37fd2ce0f07d9baa824b/images/dashboard_view1.png)
 
 ### Page 2 – Admission & LOS Trends
 Analysis of patient admissions over time and average length of stay across age groups, gender, and admission categories.
+![image alt](https://github.com/TusharRajput018/-Healthcare-Data-Analysis-Patient-Admissions-Billing-Insights-project/blob/bac18da6f3c27be4703b37fd2ce0f07d9baa824b/images/dashboard_view2.png)
 
 ### Page 3 – Treatment & Billing Analysis
 Billing patterns by admission type, LOS bucket, medical condition, insurance type, and monthly billing trends to identify cost drivers.
+![image alt](https://github.com/TusharRajput018/-Healthcare-Data-Analysis-Patient-Admissions-Billing-Insights-project/blob/bac18da6f3c27be4703b37fd2ce0f07d9baa824b/images/dashboard_view3.png)
+
 
 ---
 
-## Key Insights
+## 9. Key Insights
 
 - Emergency and long-stay admissions contribute significantly to total billing  
 - Patient volume shows steady growth over time  
@@ -106,7 +170,7 @@ Billing patterns by admission type, LOS bucket, medical condition, insurance typ
 
 ---
 
-## Functional Capabilities
+## 10. Functional Capabilities
 
 - Data cleaning and validation  
 - Derived metric calculation (Length of Stay)  
@@ -117,7 +181,7 @@ Billing patterns by admission type, LOS bucket, medical condition, insurance typ
 
 ---
 
-## Non-Functional Considerations
+## 11. Non-Functional Considerations
 
 - Accurate metric standardization  
 - Scalable star-schema modeling  
@@ -126,7 +190,7 @@ Billing patterns by admission type, LOS bucket, medical condition, insurance typ
 
 ---
 
-## Limitations
+## 12. Limitations
 
 - Historical static dataset  
 - No predictive modeling implemented  
@@ -134,7 +198,7 @@ Billing patterns by admission type, LOS bucket, medical condition, insurance typ
 
 ---
 
-## Future Enhancements
+## 13. Future Enhancements
 
 - Admission forecasting using predictive models  
 - Patient readmission risk modeling  
@@ -143,8 +207,9 @@ Billing patterns by admission type, LOS bucket, medical condition, insurance typ
 
 ---
 
-## Repository Structure
+## 14. Repository Structure
 
+````
 Healthcare-Data-Analysis/
 ├── README.md
 ├── data/
@@ -156,10 +221,10 @@ Healthcare-Data-Analysis/
 ├── screenshots/
 ├── report/
 └── docs/
-
+````
 ---
 
-## Conclusion
+## 15. Conclusion
 
 This project demonstrates how structured healthcare data analysis can convert raw patient records into meaningful operational and financial insights.
 
